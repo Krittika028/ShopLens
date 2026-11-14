@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+data
+server.log
+artifacts/*.pt
+artifacts/*.csv
+!artifacts/gallery_meta.csv
+artifacts/encoder_fp32*.onnx
+artifacts/encoder_int8.onnx
+artifacts/encoder_int8_*[a-z].onnx
+artifacts/ft_query_*
+artifacts/baseline_*

@@ -1,0 +1,33 @@
+seed: 42
+data:
+  root: /content/deepfashion
+  image_size: 224
+  batch_size: 64
+  num_workers: 2
+model:
+  backbone: resnet50
+  embed_dim: 256
+train:
+  loss: triplet        # triplet or contrastive
+  margin: 0.2
+  P: 16                # items per batch
+  K: 4                 # images per item
+  epochs: 6
+  lr_backbone: 0.00005
+  lr_head: 0.001
+index:
+  type: hnsw
+  M: 32
+  ef_construction: 200
+  ef_search: 32
+eval:
+  k_values: [1, 5, 10, 20]
+paths:
+  artifacts: artifacts
+serving:
+  model_path: artifacts/encoder_int8_rr_ex1_3.onnx
+  gallery_emb: artifacts/ft_gallery_emb.npy
+  gallery_meta: artifacts/gallery_meta.csv
+  threads: 1
+  default_k: 10
+  max_k: 50

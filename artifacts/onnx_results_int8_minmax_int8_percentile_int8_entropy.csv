@@ -1,0 +1,4 @@
+model,size_MB,recall@1,recall@10,p50_ms,p95_ms
+int8_minmax,26.15,54.01,81.94,74.95,125.83
+int8_percentile,26.15,53.6,82.61,74.74,120.79
+int8_entropy,26.15,54.01,81.94,75.35,121.86

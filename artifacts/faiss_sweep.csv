@@ -1,0 +1,14 @@
+index,setting,recall@10,p50_ms
+IVF,nprobe=1,65.058,0.022
+IVF,nprobe=2,76.572,0.027
+IVF,nprobe=4,82.571,0.045
+IVF,nprobe=8,85.631,0.065
+IVF,nprobe=16,86.707,0.115
+IVF,nprobe=32,87.059,0.21
+IVF,nprobe=64,87.087,0.415
+HNSW,efSearch=8,85.378,0.032
+HNSW,efSearch=16,86.658,0.049
+HNSW,efSearch=32,87.045,0.085
+HNSW,efSearch=64,87.08,0.131
+HNSW,efSearch=128,87.087,0.304
+HNSW,efSearch=256,87.094,0.398

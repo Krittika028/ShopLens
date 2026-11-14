@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+/data/
+server.log
+.ipynb_checkpoints/
+
+# training checkpoints and large intermediates (not needed to serve)
+artifacts/*.pt
+artifacts/encoder_fp32*.onnx
+artifacts/encoder_int8.onnx
+artifacts/encoder_int8_percentile*.onnx
+artifacts/encoder_int8_minmax.onnx
+artifacts/encoder_int8_entropy.onnx
+artifacts/encoder_int8_rr_minmax.onnx
+artifacts/baseline_*
+artifacts/ft_query_*
