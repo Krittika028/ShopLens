@@ -69,6 +69,8 @@ def run_search(q: np.ndarray, n: int, allowed):
         return index.search(q, n)
     ids, sel = allowed
     n = min(n, len(ids))
+    if n == 0:
+        return np.zeros((1, 0), dtype="float32"), np.zeros((1, 0), dtype="int64")
     if sel is None:                                       # small subset: exact search
         sims = state["emb"][ids] @ q[0]
         top = np.argsort(-sims)[:n]
@@ -84,20 +86,28 @@ async def lifespan(app: FastAPI):
     cfg = yaml.safe_load(open(CFG_PATH))
     sv, ix = cfg["serving"], cfg["index"]
 
+    # --- encoder (int8 ONNX) ---
     so = ort.SessionOptions()
     so.intra_op_num_threads = sv["threads"]
     state["sess"] = ort.InferenceSession(
         sv["model_path"], so, providers=["CPUExecutionProvider"])
 
+    # --- catalogue: gallery embeddings + metadata (paths come from the config) ---
     emb = np.ascontiguousarray(np.load(sv["gallery_emb"]).astype("float32"))
+    meta = pd.read_csv(sv["gallery_meta"])
+    if len(meta) != len(emb):
+        raise RuntimeError(
+            f"Catalogue mismatch: {len(emb)} embeddings vs {len(meta)} metadata rows "
+            f"({sv['gallery_emb']} / {sv['gallery_meta']})")
+
     index = faiss.IndexHNSWFlat(emb.shape[1], ix["M"], faiss.METRIC_INNER_PRODUCT)
     index.hnsw.efConstruction = ix["ef_construction"]
     index.add(emb)
     index.hnsw.efSearch = ix["ef_search"]
     state["index"], state["emb"], state["ef_search"] = index, emb, ix["ef_search"]
 
-    meta = pd.read_csv(sv["gallery_meta"])
-    parts = meta["image_name"].str.split("/")             # img/<GENDER>/<Category>/id_x/file
+    # gender / category are parsed from the path: img/<GENDER>/<Category>/id_x/file
+    parts = meta["image_name"].str.split("/")
     meta["gender"] = parts.str[1]
     meta["category"] = parts.str[2]
     state["meta"] = meta
@@ -107,7 +117,6 @@ async def lifespan(app: FastAPI):
         g: sorted(meta.loc[meta["gender"] == g, "category"].unique())
         for g in state["genders"]}
     state["filter_cache"] = {}
-
     state["size"] = cfg["data"]["image_size"]
     state["sv"] = sv
     yield

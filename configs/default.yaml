@@ -26,8 +26,8 @@ paths:
   artifacts: artifacts
 serving:
   model_path: artifacts/encoder_int8_rr_ex1_3.onnx
-  gallery_emb: artifacts/full_emb.npy
-  gallery_meta: artifacts/full_meta.csv
+  gallery_emb: artifacts/ft_gallery_emb.npy
+  gallery_meta: artifacts/gallery_meta.csv
   threads: 1
   default_k: 10
   max_k: 50
