@@ -15,3 +15,4 @@ artifacts/encoder_int8_entropy.onnx
 artifacts/encoder_int8_rr_minmax.onnx
 artifacts/baseline_*
 artifacts/ft_query_*
+artifacts/full_emb.npy
